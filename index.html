@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles/styles.css">
     <title>Мои Фильмы</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <script src="scripts/script.js" defer></script>
 </head>
 <body>
     <header class="site-header">
         <div class="logo">
-            <img src="https://via.placeholder.com/70x70?text=Logo" alt="Логотип" id="logo">
+            <img src="images/logo.png" alt="Логотип" id="logo">
         </div>
         <h1 class="PageTitle">Мои Фильмы</h1>
         <div class="main-menu">
@@ -24,40 +25,84 @@
     <section id="films" class="movies">
         <h2>Лучшие фильмы</h2>
         <div class="movie-list">
-            <!-- Карточка Коммерсант -->
+            <!-- 1. Коммерсант -->
             <div class="movie-card film-kommersant">
-                <img src="https://via.placeholder.com/300x450?text=Коммерсант" alt="Коммерсант">
+                <img src="images/kommersant.jpg" alt="Коммерсант">
                 <h3>Коммерсант (2026)</h3>
                 <p>Банкир Андрей Рубанов втянут в аферу, попадает в тюрьму и пытается выжить.</p>
                 <a href="pages/kommersant.html" class="detail-button">Подробнее</a>
             </div>
-            <!-- Карточка Человек-паук -->
+
+            <!-- 2. Человек-паук -->
             <div class="movie-card film-spiderman">
-                <img src="https://via.placeholder.com/300x450?text=Spider-Man" alt="Человек-паук">
+                <img src="images/spiderman.jpg" alt="Человек-паук">
                 <h3>Человек-паук: Через вселенные</h3>
                 <p>Майлз Моралес объединяется с другими Пауками, чтобы спасти мультивселенную.</p>
                 <a href="pages/spiderman.html" class="detail-button">Подробнее</a>
             </div>
-            <!-- Карточка Дюна -->
+
+            <!-- 3. Дюна -->
             <div class="movie-card film-dune">
-                <img src="https://via.placeholder.com/300x450?text=Дюна" alt="Дюна">
+                <img src="images/dune_2.jpg" alt="Дюна">
                 <h3>Дюна: Часть вторая (2024)</h3>
                 <p>Пол Атрейдес продолжает борьбу за Арракис, объединяя фременов против Империи.</p>
                 <a href="pages/dune.html" class="detail-button">Подробнее</a>
             </div>
-            <!-- Карточка Оппенгеймер -->
+
+            <!-- 4. Оппенгеймер -->
             <div class="movie-card film-oppenheimer">
-                <img src="https://via.placeholder.com/300x450?text=Оппенгеймер" alt="Оппенгеймер">
+                <img src="images/oppenheimer.jpg" alt="Оппенгеймер">
                 <h3>Оппенгеймер (2023)</h3>
                 <p>История создателя атомной бомбы, его моральные дилеммы и жизнь после Хиросимы.</p>
                 <a href="pages/oppenheimer.html" class="detail-button">Подробнее</a>
             </div>
-            <!-- Карточка Барби -->
+
+            <!-- 5. Барби -->
             <div class="movie-card film-barbie">
-                <img src="https://via.placeholder.com/300x450?text=Барби" alt="Барби">
+                <img src="images/barbie.jpg" alt="Барби">
                 <h3>Барби (2023)</h3>
                 <p>Барби и Кен отправляются в реальный мир, чтобы найти ответы на вопросы о жизни.</p>
                 <a href="pages/barbie.html" class="detail-button">Подробнее</a>
+            </div>
+
+            <!-- 6. Головоломка 2 -->
+            <div class="movie-card film-insideout2">
+                <img src="images/insideout2.jpg" alt="Головоломка 2">
+                <h3>Головоломка 2 (2024)</h3>
+                <p>Райли уже подросток, и её эмоции сталкиваются с новыми вызовами.</p>
+                <a href="pages/insideout2.html" class="detail-button">Подробнее</a>
+            </div>
+
+            <!-- 7. Джон Уик 4 -->
+            <div class="movie-card film-johnwick4">
+                <img src="images/johnwick4.jpg" alt="Джон Уик 4">
+                <h3>Джон Уик 4 (2023)</h3>
+                <p>Джон Уик продолжает свою борьбу против Высокого Стола.</p>
+                <a href="pages/johnwick4.html" class="detail-button">Подробнее</a>
+            </div>
+
+            <!-- 8. Стражи Галактики 3 -->
+            <div class="movie-card film-guardians3">
+                <img src="images/guardians3.jpg" alt="Стражи Галактики 3">
+                <h3>Стражи Галактики. Часть 3 (2023)</h3>
+                <p>Стражи отправляются в новое приключение, чтобы спасти одного из своих членов.</p>
+                <a href="pages/guardians3.html" class="detail-button">Подробнее</a>
+            </div>
+
+            <!-- 9. Фуриоса -->
+            <div class="movie-card film-furiosa">
+                <img src="images/furiosa.jpg" alt="Фуриоса">
+                <h3>Фуриоса: Хроники Безумного Макса (2024)</h3>
+                <p>Приквел к «Дороге ярости» — история Фуриосы в Пустоши.</p>
+                <a href="pages/furiosa.html" class="detail-button">Подробнее</a>
+            </div>
+
+            <!-- 10. Бедные-несчастные -->
+            <div class="movie-card film-poorthings">
+                <img src="images/poorthings.jpg" alt="Бедные-несчастные">
+                <h3>Бедные-несчастные (2023)</h3>
+                <p>Воскрешённая женщина отправляется в путешествие, чтобы познать мир и себя.</p>
+                <a href="pages/poorthings.html" class="detail-button">Подробнее</a>
             </div>
         </div>
     </section>

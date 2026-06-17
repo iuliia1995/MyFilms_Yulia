@@ -1,4 +1,3 @@
-/* ===== Глобальные настройки ===== */
 * {
     margin: 0;
     padding: 0;
@@ -19,7 +18,7 @@ body.dark {
     color: #e2e8f0;
 }
 
-/* ===== Шапка ===== */
+/* Шапка */
 .site-header {
     display: flex;
     align-items: center;
@@ -119,7 +118,7 @@ body.dark .theme-button:hover {
     border-color: #6366f1;
 }
 
-/* ===== Секция фильмов ===== */
+/* Секция фильмов */
 .movies {
     max-width: 1200px;
     margin: 50px auto;
@@ -210,7 +209,7 @@ body.dark .movie-card p {
     transform: scale(1.03);
 }
 
-/* ===== Страница деталей фильма ===== */
+/* Страница деталей фильма */
 .movie-detail {
     max-width: 1000px;
     margin: 40px auto;
