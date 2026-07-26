@@ -1,0 +1,36 @@
+wwwroot\images\barbie.jpg
+wwwroot\images\dune_2.jpg
+wwwroot\images\furiosa.jpg
+wwwroot\images\guardians3.jpg
+wwwroot\images\insideout2.jpg
+wwwroot\images\johnwick4.jpg
+wwwroot\images\kommersant.jpg
+wwwroot\images\oppenheimer.jpg
+wwwroot\images\poorthings.jpg
+wwwroot\images\spiderman.jpg
+wwwroot\index.html
+wwwroot\pages\barbie.html
+wwwroot\pages\dune.html
+wwwroot\pages\furiosa.html
+wwwroot\pages\guardians3.html
+wwwroot\pages\insideout2.html
+wwwroot\pages\johnwick4.html
+wwwroot\pages\kommersant.html
+wwwroot\pages\oppenheimer.html
+wwwroot\pages\poorthings.html
+wwwroot\pages\spiderman.html
+wwwroot\scripts\script.js
+wwwroot\styles\styles.css
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\index.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\barbie.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\dune.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\furiosa.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\guardians3.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\insideout2.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\johnwick4.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\kommersant.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\oppenheimer.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\poorthings.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\pages\spiderman.html
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\scripts\script.js
+D:\Приложение фильмы\MyFilmApi\MyFilmApi\MyFilmApi\wwwroot\styles\styles.css
