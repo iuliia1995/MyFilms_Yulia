@@ -24,7 +24,7 @@
     <main class="admin-panel">
         <h1>Управление фильмами</h1>
 
-        <!-- Таблица со списком фильмов -->
+        <!-- Таблица -->
         <table class="admin-table" id="filmsTable">
             <thead>
                 <tr>
@@ -36,63 +36,14 @@
                 </tr>
             </thead>
             <tbody id="filmsBody">
-                <!-- Данные будут загружены через JS, пока заглушки -->
-                <tr>
-                    <td>1</td>
-                    <td>Коммерсант</td>
-                    <td>2026</td>
-                    <td>Банкир Андрей Рубанов...</td>
-                    <td class="admin-actions">
-                        <button class="btn btn-edit">Изменить</button>
-                        <button class="btn btn-delete">Удалить</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Человек-паук</td>
-                    <td>2026</td>
-                    <td>Майлз Моралес...</td>
-                    <td class="admin-actions">
-                        <button class="btn btn-edit">Изменить</button>
-                        <button class="btn btn-delete">Удалить</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Дюна: Часть вторая</td>
-                    <td>2024</td>
-                    <td>Пол Атрейдес...</td>
-                    <td class="admin-actions">
-                        <button class="btn btn-edit">Изменить</button>
-                        <button class="btn btn-delete">Удалить</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Оппенгеймер</td>
-                    <td>2023</td>
-                    <td>Создатель атомной бомбы...</td>
-                    <td class="admin-actions">
-                        <button class="btn btn-edit">Изменить</button>
-                        <button class="btn btn-delete">Удалить</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>Барби</td>
-                    <td>2023</td>
-                    <td>Барби и Кен...</td>
-                    <td class="admin-actions">
-                        <button class="btn btn-edit">Изменить</button>
-                        <button class="btn btn-delete">Удалить</button>
-                    </td>
-                </tr>
+                <!-- Данные загружаются через JS -->
             </tbody>
         </table>
 
         <!-- Форма добавления/редактирования -->
-        <div class="admin-form">
-            <h2>Добавить / Редактировать фильм</h2>
+        <div class="admin-form" id="filmForm">
+            <h2 id="formTitle">Добавить фильм</h2>
+            <input type="hidden" id="editId" value="0">
             <div>
                 <label for="filmTitle">Название</label>
                 <input type="text" id="filmTitle" placeholder="Введите название">
@@ -111,7 +62,7 @@
             </div>
             <div class="form-actions">
                 <button class="btn btn-update" id="btnAdd">Добавить</button>
-                <button class="btn btn-edit" id="btnEdit">Сохранить изменения</button>
+                <button class="btn btn-edit" id="btnEdit" style="display:none;">Сохранить изменения</button>
                 <button class="btn btn-delete" id="btnClear">Очистить</button>
             </div>
         </div>
@@ -119,25 +70,172 @@
 
     <footer class="site-footer">
         <div class="footer-content">
-            <div class="footer-column">
-                <h4>Мои Фильмы</h4>
-                <p>Лучшие фильмы за всю историю человечества</p>
-            </div>
-            <div class="footer-column">
-                <h4>Контакты</h4>
-                <p>Email: myfilms@mail.ru</p>
-                <p>Тел: 89174900000</p>
-            </div>
-            <div class="footer-column">
-                <h4>Социальные сети</h4>
-                <a href="#"><p>YouTube</p></a>
-                <a href="#"><p>Telegram</p></a>
-                <a href="#"><p>VK</p></a>
-            </div>
+            <div class="footer-column"><h4>Мои Фильмы</h4><p>Лучшие фильмы за всю историю человечества</p></div>
+            <div class="footer-column"><h4>Контакты</h4><p>Email: myfilms@mail.ru</p><p>Тел: 89174900000</p></div>
+            <div class="footer-column"><h4>Социальные сети</h4><a href="#"><p>YouTube</p></a><a href="#"><p>Telegram</p></a><a href="#"><p>VK</p></a></div>
         </div>
-        <div class="bottom">
-            <p>2026 ООО "МоиФильмы". Все права защищены (нет).</p>
-        </div>
+        <div class="bottom"><p>2026 ООО "МоиФильмы". Все права защищены (нет).</p></div>
     </footer>
+
+    <script>
+        // --- Базовый URL API ---
+        const API_URL = '/api/film';
+
+        // --- Загрузка списка фильмов ---
+        async function loadFilms() {
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('Ошибка загрузки');
+                const films = await response.json();
+                renderTable(films);
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Не удалось загрузить фильмы. Проверьте, запущен ли сервер.');
+            }
+        }
+
+        // --- Отрисовка таблицы ---
+        function renderTable(films) {
+            const tbody = document.getElementById('filmsBody');
+            tbody.innerHTML = '';
+            if (!films || films.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5">Нет фильмов</td></tr>`;
+                return;
+            }
+            films.forEach(film => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                        <td>${film.id}</td>
+                        <td>${film.title}</td>
+                        <td>${film.year}</td>
+                        <td>${film.description || ''}</td>
+                        <td class="admin-actions">
+                            <button class="btn btn-edit" onclick="editFilm(${film.id})">Изменить</button>
+                            <button class="btn btn-delete" onclick="deleteFilm(${film.id})">Удалить</button>
+                        </td>
+                    `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- Добавление фильма ---
+        async function addFilm() {
+            const title = document.getElementById('filmTitle').value.trim();
+            const year = parseInt(document.getElementById('filmYear').value);
+            const photoPath = document.getElementById('filmPhoto').value.trim();
+            const description = document.getElementById('filmDescription').value.trim();
+
+            if (!title || !year) {
+                alert('Название и год обязательны');
+                return;
+            }
+
+            const newFilm = { title, year, photoPath, description };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newFilm)
+                });
+                if (!response.ok) throw new Error('Ошибка добавления');
+                const added = await response.json();
+                alert(`Фильм "${added.title}" добавлен!`);
+                clearForm();
+                loadFilms();
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Не удалось добавить фильм.');
+            }
+        }
+
+        // --- Редактирование (загрузка данных в форму) ---
+        async function editFilm(id) {
+            try {
+                const response = await fetch(`${API_URL}/${id}`);
+                if (!response.ok) throw new Error('Фильм не найден');
+                const film = await response.json();
+                document.getElementById('editId').value = film.id;
+                document.getElementById('filmTitle').value = film.title;
+                document.getElementById('filmYear').value = film.year;
+                document.getElementById('filmPhoto').value = film.photoPath || '';
+                document.getElementById('filmDescription').value = film.description || '';
+                document.getElementById('formTitle').textContent = 'Редактировать фильм';
+                document.getElementById('btnAdd').style.display = 'none';
+                document.getElementById('btnEdit').style.display = 'inline-block';
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Не удалось загрузить фильм для редактирования.');
+            }
+        }
+
+        // --- Обновление (PUT) ---
+        async function updateFilm() {
+            const id = parseInt(document.getElementById('editId').value);
+            const title = document.getElementById('filmTitle').value.trim();
+            const year = parseInt(document.getElementById('filmYear').value);
+            const photoPath = document.getElementById('filmPhoto').value.trim();
+            const description = document.getElementById('filmDescription').value.trim();
+
+            if (!title || !year) {
+                alert('Название и год обязательны');
+                return;
+            }
+
+            const updatedFilm = { id, title, year, photoPath, description };
+
+            try {
+                const response = await fetch(`${API_URL}/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedFilm)
+                });
+                if (!response.ok) throw new Error('Ошибка обновления');
+                const result = await response.json();
+                alert(`Фильм "${result.title}" обновлён!`);
+                clearForm();
+                loadFilms();
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Не удалось обновить фильм.');
+            }
+        }
+
+        // --- Удаление ---
+        async function deleteFilm(id) {
+            if (!confirm(`Удалить фильм с ID ${id}?`)) return;
+            try {
+                const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+                if (!response.ok) throw new Error('Ошибка удаления');
+                const result = await response.text();
+                alert(result);
+                loadFilms();
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Не удалось удалить фильм.');
+            }
+        }
+
+        // --- Очистка формы ---
+        function clearForm() {
+            document.getElementById('editId').value = '0';
+            document.getElementById('filmTitle').value = '';
+            document.getElementById('filmYear').value = '';
+            document.getElementById('filmPhoto').value = '';
+            document.getElementById('filmDescription').value = '';
+            document.getElementById('formTitle').textContent = 'Добавить фильм';
+            document.getElementById('btnAdd').style.display = 'inline-block';
+            document.getElementById('btnEdit').style.display = 'none';
+        }
+
+        // --- Назначение обработчиков ---
+        document.addEventListener('DOMContentLoaded', function () {
+            loadFilms();
+
+            document.getElementById('btnAdd').addEventListener('click', addFilm);
+            document.getElementById('btnEdit').addEventListener('click', updateFilm);
+            document.getElementById('btnClear').addEventListener('click', clearForm);
+        });
+    </script>
 </body>
 </html>
