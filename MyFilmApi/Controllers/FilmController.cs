@@ -64,5 +64,21 @@ namespace MyFilmApi.Controllers
             _filmList.Remove(film);
             return Ok($"Фильм '{film.Title}' удален.");
         }
+
+        // PUT: api/film/{id}
+        [HttpPut("{id}")]
+        public IActionResult UpdateFilm(int id, [FromBody] Film updatedFilm)
+        {
+            var film = _filmList.FirstOrDefault(f => f.Id == id);
+            if (film == null)
+                return NotFound($"Фильм с ID {id} не найден.");
+
+            film.Title = updatedFilm.Title;
+            film.Description = updatedFilm.Description;
+            film.Year = updatedFilm.Year;
+            film.PhotoPath = updatedFilm.PhotoPath;
+
+            return Ok(film);
+        }
     }
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyFilmApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a2a0cebd901197fc05c8cdf2e1e0b02bc6040bcb")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyFilmApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyFilmApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
